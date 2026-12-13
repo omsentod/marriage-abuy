@@ -1,0 +1,75 @@
+.gflow-toast-stack{position:fixed;top:var(--gflow-toast-top,12px);right:16px;z-index:100100;display:grid;gap:8px;width:min(360px,calc(100vw - 32px));pointer-events:none;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.gflow-client-data-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #e5eaf0;background:#f8fafc}.gflow-client-data-actions span{flex:1 1 280px;color:#59667a;font-size:12px}.gflow-client-data-actions [hidden]{display:none!important}
+.gflow-import-preview-list{max-height:340px;overflow:auto;margin:14px 0;padding-left:20px}.gflow-import-preview-list li{padding:8px 0;border-bottom:1px solid #e5eaf0}.gflow-import-preview-list strong,.gflow-import-preview-list span{display:block}.gflow-import-preview-list span{color:#59667a;white-space:pre-wrap;overflow-wrap:anywhere}
+.acf-field .acf-input .gflow-unlock-form-name{margin:8px 0 0}
+.gflow-profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.gflow-profile-actions [hidden]{display:none!important}
+.gflow-reverse-editor{display:grid;gap:16px}.gflow-reverse-editor label{display:grid;gap:6px}.gflow-reverse-editor textarea{box-sizing:border-box;width:100%;resize:vertical;border:1px solid #d3dce8;border-radius:6px;padding:10px 12px;color:#243047;background:#fff;font:inherit}.gflow-reverse-editor section{padding:14px;border:1px solid #dae5f5;background:#f7faff;border-radius:8px}.gflow-reverse-editor section p{font-size:14px}
+.gflow-profile-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gflow-profile-detail{min-width:0;padding:12px;border:1px solid #dce5f1;border-radius:7px;background:#fff}.gflow-profile-detail h4{margin:0 0 9px}.gflow-profile-detail dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:5px 8px;margin:0;font-size:12px}.gflow-profile-detail dt{color:#586780}.gflow-profile-detail dd{margin:0;overflow-wrap:anywhere}.gflow-reverse-editor section>.gflow-btn{display:block;margin:14px auto 0}@media(max-width:570px){.gflow-profile-detail-grid{grid-template-columns:1fr}}
+.gflow-toast{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:#fff;color:#243047;border:1px solid #dce7df;border-left:3px solid #22a06b;border-radius:8px;box-shadow:0 4px 16px #17243b14;pointer-events:auto;overflow-wrap:anywhere}
+.gflow-toast--error{border-color:#f1d5d5;border-left-color:#d64545}.gflow-toast span{flex:1}
+.gflow-toast button,.gflow-dialog-close{all:unset;box-sizing:border-box;cursor:pointer;color:#718096;font:20px/1 sans-serif;padding:2px 4px;border-radius:4px}
+.gflow-toast button:focus-visible,.gflow-dialog button:focus-visible{outline:2px solid #1463ff;outline-offset:3px}
+.gflow-dialog{box-sizing:border-box;width:460px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 96px);padding:0;border:1px solid #e0e6ee;border-radius:12px;color:#243047;background:#fff;box-shadow:0 12px 40px #14223b26;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:auto}
+.gflow-dialog::backdrop{background:#18233655}.gflow-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 22px;border-bottom:1px solid #eef1f5}.gflow-dialog-head h2{margin:0;font-size:16px;line-height:1.4;color:#243047}.gflow-dialog-body{padding:18px 22px}.gflow-dialog-body p{margin:0 0 12px}.gflow-dialog-body p:last-child{margin-bottom:0}.gflow-dialog-body label{display:grid;gap:8px;font-size:14px}.gflow-dialog-body input{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid #ccd6e4;border-radius:6px;font:inherit}.gflow-dialog-error{color:#b42318;font-size:12px;margin-top:8px!important}
+.gflow-dialog-actions{display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;border-top:1px solid #eef1f5}.gflow-dialog-actions button,.gflow-dialog .gflow-btn{box-sizing:border-box;cursor:pointer;padding:8px 14px;border:1px solid #dce3ec;border-radius:6px;background:#fff;color:#38465d;font:500 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-decoration:none}.gflow-dialog-actions .gflow-dialog-confirm{background:#1463ff;color:#fff;border-color:#1463ff}.gflow-dialog-actions .is-danger{background:#c93232;border-color:#c93232}.gflow-dialog .gflow-danger{color:#b42318}.gflow-dialog .gflow-btn-primary{color:#1463ff}
+@media(max-width:480px){.gflow-dialog-head,.gflow-dialog-body{padding:16px}.gflow-dialog-actions{padding:12px 16px}.gflow-dialog .gflow-detail-list>div:not(.gflow-modal-actions){grid-template-columns:100px minmax(0,1fr);gap:10px}}
+
+/* Shared dimensions for GuestFlow's confirmation dialogs. */
+:is(.gflow-action-confirmation,.gf-confirm-dialog){
+  --gf-confirm-radius:18px;
+  --gf-confirm-spacing:20px;
+  --gf-confirm-ink:var(--gf-ink,var(--gf-deep,#243047));
+  --gf-confirm-line:var(--gf-line,#dce3ec);
+  --gf-confirm-danger:#b42328;
+}
+.gflow-dialog.gflow-action-confirmation{
+  width:420px;height:fit-content;min-height:0;max-height:calc(100dvh - 36px);padding:var(--gf-confirm-spacing);
+  border:1px solid var(--gf-confirm-line);border-radius:var(--gf-confirm-radius);
+  color:var(--gf-confirm-ink);font-family:inherit;
+}
+.gflow-action-confirmation .gflow-dialog-head{padding:0;gap:12px;border:0;align-items:flex-start}
+.gflow-action-confirmation .gflow-dialog-head h2{color:inherit;font-family:inherit;font-size:20px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.gflow-action-confirmation .gflow-dialog-body{padding:0;margin-top:10px;font-size:14px;line-height:1.55}
+.gflow-action-confirmation .gflow-dialog-body p{white-space:pre-line}
+.gflow-action-confirmation .gflow-dialog-body:empty{display:none}
+.gflow-action-confirmation .gflow-dialog-actions{padding:0;margin-top:16px;border:0;flex-wrap:wrap}
+.gflow-action-confirmation .gflow-dialog-actions button{
+  font-family:inherit;
+  border-color:var(--gf-confirm-line);color:var(--gf-confirm-ink);
+}
+.gflow-action-confirmation .gflow-dialog-actions .gflow-dialog-confirm{
+  background:var(--gf-control,var(--gf-deep,#1859bc));border-color:var(--gf-control,var(--gf-deep,#1859bc));color:#fff;
+}
+.gflow-action-confirmation .gflow-dialog-actions .is-danger{background:var(--gf-confirm-danger);border-color:var(--gf-confirm-danger)}
+
+
+/* Shared controls for the admin and client dashboards. */
+:root {
+  --gflow-control-radius: 10px;
+  --gflow-control-height: 42px;
+  --gflow-control-padding: 8px 14px;
+}
+body:is(.gflow-admin-saas, .gflow-client) :is(.gflow-btn, .gf-btn, .gf-input, .gflow-dialog-actions button, .gflow-clean-form input, .gflow-clean-form select, .gflow-clean-form textarea):focus-visible {
+  outline: 2px solid var(--gf-control, #1859bc);
+  outline-offset: 2px;
+}
+:is(.gflow-action-confirmation .gflow-dialog-actions button, .gf-confirm-dialog :is(.gf-code-actions, .gf-browser-confirm-actions) > .gf-btn) {
+  min-height: var(--gflow-control-height);
+  padding: var(--gflow-control-padding);
+  border-radius: var(--gflow-control-radius);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.gflow-client, .gflow-admin-saas, .gflow-list, .gflow-dialog, .gflow-form, .gflow-toast),
+  :is(.gflow-client, .gflow-admin-saas, .gflow-list, .gflow-dialog, .gflow-form, .gflow-toast) :where(*, *::before, *::after) {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+dialog.gflow-dialog-suspended[open]{visibility:hidden}
+dialog.gflow-dialog-suspended[open]::backdrop{background:transparent;visibility:hidden}

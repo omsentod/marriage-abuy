@@ -1,0 +1,8 @@
+Options -Indexes
+DirectoryIndex java-13/index.html index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^$ java-13/index.html [L]
+  RewriteRule ^index\.html$ java-13/index.html [L]
+</IfModule>
