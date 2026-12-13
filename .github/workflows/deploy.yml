@@ -1,0 +1,62 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup SSH key and known_hosts
+        env:
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+          HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          printf '%s\n' "$HOSTINGER_SSH_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+          ssh-keyscan -T 15 -p "$HOSTINGER_PORT" "$HOSTINGER_HOST" > "$HOME/.ssh/known_hosts"
+          chmod 644 "$HOME/.ssh/known_hosts"
+
+      - name: Verify target and sync files via rsync
+        env:
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+          HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT }}
+          HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
+          HOSTINGER_TARGET: ${{ secrets.HOSTINGER_TARGET }}
+        run: |
+          set -euo pipefail
+          SSH_OPTS="-i $HOME/.ssh/deploy_key -p $HOSTINGER_PORT -o StrictHostKeyChecking=yes -o BatchMode=yes"
+          DOMAIN_DIR="$(dirname "$HOSTINGER_TARGET")"
+
+          if ! ssh $SSH_OPTS "$HOSTINGER_USER@$HOSTINGER_HOST" "test -d '$DOMAIN_DIR'"; then
+            echo "::error::Domain directory not found: $DOMAIN_DIR"
+            echo "Available directories under ~/domains:"
+            ssh $SSH_OPTS "$HOSTINGER_USER@$HOSTINGER_HOST" "ls -1 ~/domains || true"
+            exit 1
+          fi
+
+          ssh $SSH_OPTS "$HOSTINGER_USER@$HOSTINGER_HOST" "mkdir -p '$HOSTINGER_TARGET'"
+
+          rsync -rtvz -s --delete \
+            --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.gitignore' \
+            --exclude='.DS_Store' \
+            --exclude='.well-known/' \
+            -e "ssh $SSH_OPTS" \
+            ./ "$HOSTINGER_USER@$HOSTINGER_HOST:$HOSTINGER_TARGET"
