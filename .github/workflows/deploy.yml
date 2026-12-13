@@ -39,7 +39,7 @@ jobs:
           HOSTINGER_TARGET: ${{ secrets.HOSTINGER_TARGET }}
         run: |
           set -euo pipefail
-          SSH_OPTS="-i $HOME/.ssh/deploy_key -p $HOSTINGER_PORT -o StrictHostKeyChecking=yes -o BatchMode=yes"
+          SSH_OPTS="-i $HOME/.ssh/deploy_key -p $HOSTINGER_PORT -o StrictHostKeyChecking=yes -o BatchMode=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=4"
           DOMAIN_DIR="$(dirname "$HOSTINGER_TARGET")"
 
           if ! ssh $SSH_OPTS "$HOSTINGER_USER@$HOSTINGER_HOST" "test -d '$DOMAIN_DIR'"; then
@@ -51,7 +51,7 @@ jobs:
 
           ssh $SSH_OPTS "$HOSTINGER_USER@$HOSTINGER_HOST" "mkdir -p '$HOSTINGER_TARGET'"
 
-          rsync -rtvz -s --delete \
+          rsync -rcvz -s --delete \
             --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
             --exclude='.git/' \
             --exclude='.github/' \
