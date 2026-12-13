@@ -2828,12 +2828,13 @@
                           data-id="21be8811" data-element_type="widget" data-e-type="widget"
                           data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}"
                           data-widget_type="heading.default">
-                          <h2 class="elementor-heading-title elementor-size-default">Kepada Yth. <br>Bapak/ Ibu/
-                            Saudara/ i</h2>
+                          <h2 class="elementor-heading-title elementor-size-default">Kepada Yth. <br><span
+                              data-fill-param="sapaan">Bapak/ Ibu/ Saudara/ i</span><span
+                              data-show-if="to&mode=inline"> <span data-fill-param="to_inline"></span></span></h2>
                         </div>
                         <div
                           class="elementor-element elementor-element-4fcc7c64 animated-slow elementor-widget-mobile__width-initial elementor-widget__width-initial elementor-invisible elementor-widget elementor-widget-heading"
-                          data-id="4fcc7c64" data-element_type="widget" data-e-type="widget" data-show-if="to"
+                          data-id="4fcc7c64" data-element_type="widget" data-e-type="widget" data-show-if="to&!mode=inline"
                           data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;}"
                           data-widget_type="heading.default">
                           <h2 class="elementor-heading-title elementor-size-default" data-fill-param="to">Nama Tamu</h2>
@@ -3102,7 +3103,7 @@
                               data-id="5ffec960" data-element_type="widget" data-e-type="widget"
                               data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:400}"
                               data-widget_type="heading.default">
-                              <h2 class="elementor-heading-title elementor-size-default">Putri dari Bapak &amp; Ibu</h2>
+                              <h2 class="elementor-heading-title elementor-size-default">Putri dari Bapak Sugeng Amsyah &amp; Ibu Pujirahayu</h2>
                             </div>
                             <div
                               class="elementor-element elementor-element-69840905 elementor-view-stacked animated-slow elementor-shape-circle elementor-invisible elementor-widget elementor-widget-icon"
@@ -3155,7 +3156,7 @@
                               data-id="69d11f54" data-element_type="widget" data-e-type="widget"
                               data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:400}"
                               data-widget_type="heading.default">
-                              <h2 class="elementor-heading-title elementor-size-default">Putra dari Bapak &amp; Ibu</h2>
+                              <h2 class="elementor-heading-title elementor-size-default">Putra dari Bapak Cipto Pranoto &amp; Ibu Suhandarti</h2>
                             </div>
                             <div
                               class="elementor-element elementor-element-4b335de6 elementor-view-stacked animated-slow elementor-shape-circle elementor-invisible elementor-widget elementor-widget-icon"
@@ -6644,12 +6645,35 @@
           el.style.visibility = visible ? 'visible' : 'hidden';
         });
 
-        // Auto-fill nilai dari query parameter (contoh: ?to=Nama)
+        // Auto-fill nilai dari query parameter (contoh: ?sapaan=Bapak&to=Nama)
         var params = new URLSearchParams(window.location.search);
+        var fillMap = {};
         params.forEach(function (val, key) {
-          var decoded = decodeURIComponent((val || '').replace(/\+/g, ' '));
-          document.querySelectorAll('[data-fill-param="' + key + '"]').forEach(function (el) { el.textContent = decoded; });
-          document.querySelectorAll('input[name="' + key + '"]').forEach(function (inp) { inp.value = decoded; });
+          var cleanVal = String(val || '').trim().slice(0, 160);
+          if (cleanVal) {
+            fillMap[key] = cleanVal;
+          }
+        });
+        if (!fillMap.sapaan && fillMap.panggilan) {
+          fillMap.sapaan = fillMap.panggilan;
+        }
+        if (fillMap.to && fillMap.tambahan) {
+          fillMap.to = (fillMap.to + ' ' + fillMap.tambahan).trim().slice(0, 160);
+        }
+        if (fillMap.to) {
+          fillMap.to_inline = fillMap.to;
+        }
+        document.querySelectorAll('[data-fill-param]').forEach(function (el) {
+          var paramKey = el.getAttribute('data-fill-param');
+          if (paramKey && Object.prototype.hasOwnProperty.call(fillMap, paramKey)) {
+            el.textContent = fillMap[paramKey];
+          }
+        });
+        document.querySelectorAll('input[name]').forEach(function (inp) {
+          var inpName = inp.getAttribute('name');
+          if (inpName && Object.prototype.hasOwnProperty.call(fillMap, inpName)) {
+            inp.value = fillMap[inpName];
+          }
         });
 
         // Ganti class html: wc-pre → wc-ready

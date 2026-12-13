@@ -1,0 +1,62 @@
+{
+  "skills": {
+    "css-border-gradient": {
+      "commit": "f83641b8d988b3fb63e20365fd3d47d9cb29dbb7",
+      "computedHash": "b05b7c94f6ecd98648b8283e135ea4afccbc69a2ed7115ff1e2631808ead7ed1",
+      "skillPath": "agent-skills/web-design/css-border-gradient/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "dark-glass-clean-layout": {
+      "commit": "f83641b8d988b3fb63e20365fd3d47d9cb29dbb7",
+      "computedHash": "32a86fcabd60af7d8747ff473349d6f8a992a488ae3ad3b29a93f04220d0fba7",
+      "skillPath": "agent-skills/web-design/dark-glass-clean-layout/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "dashboard-design": {
+      "commit": "16253ae8fdb9a04c397baa3f58afc1de90b82d06",
+      "computedHash": "a3bc844cca5699ba81561cf6669d536d777f5842b03e8a8827507eaec2fe30ea",
+      "skillPath": "skills/dashboard-design/SKILL.md",
+      "source": "abdiraimov-otabek/dashboard-design-skill",
+      "sourceType": "github"
+    },
+    "glass-dark-ui": {
+      "commit": "f83641b8d988b3fb63e20365fd3d47d9cb29dbb7",
+      "computedHash": "8392c1d894523aca29e4bc343d4a538a0d67e6b76461749f18695b998b6a4dd9",
+      "skillPath": "agent-skills/web-design/glass-dark-ui/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "glassmorphism": {
+      "commit": "2a4eebe0e25375b1707c82a9f82bfca5a8522007",
+      "computedHash": "f3fbacbc9f0951a320a12dd49f597fe585af834e7f2a67aefb5336fb6430744b",
+      "skillPath": "skills/mine/glassmorphism/SKILL.md",
+      "source": "pedronauck/skills",
+      "sourceType": "github"
+    },
+    "glassmorphism-tokens": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "8b65f30086933ff6ed4cf8ad821af7325c5402ef49589f860cfd51934216e295",
+      "skillName": "glassmorphism",
+      "skillPath": "skills/glassmorphism/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "progressive-blur": {
+      "commit": "f83641b8d988b3fb63e20365fd3d47d9cb29dbb7",
+      "computedHash": "ab7a7e828421336bd2e6f231e6be5d5942c72bff213bebaeeeafe5d9246b81d3",
+      "skillPath": "agent-skills/web-design/progressive-blur/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
+    "refract-rain-glass": {
+      "commit": "f83641b8d988b3fb63e20365fd3d47d9cb29dbb7",
+      "computedHash": "7cb04f104a2b569bc66eaab08a50db761aebab7aee1b5882df255652235c45a6",
+      "skillPath": "agent-skills/web-design/refract-rain-glass/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
