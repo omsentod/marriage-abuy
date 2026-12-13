@@ -4,9 +4,191 @@
 <head>
   <meta charset="UTF-8">
   <script>
-    // Tambah kelas pre sebelum halaman dirender
-    document.documentElement.classList.add('wc-pre');
+    // Tambah kelas pre & loading sebelum halaman dirender untuk mencegah FOUC saat jaringan lambat
+    document.documentElement.classList.add('wc-pre', 'gc-loading');
+    window.__gcPreloaderFallbackTimer = setTimeout(function () {
+      if (typeof window.__gcFinishLoading === 'function') {
+        window.__gcFinishLoading();
+      } else {
+        document.documentElement.classList.remove('gc-loading');
+        document.documentElement.classList.add('gc-loaded');
+        var p = document.getElementById('gc-preloader');
+        if (p) p.style.display = 'none';
+      }
+    }, 12000);
   </script>
+  <style id="gc-preloader-style">
+    html.gc-loading,
+    html.gc-loading body {
+      overflow: hidden !important;
+      height: 100% !important;
+      margin: 0 !important;
+      background: #eae5de !important;
+    }
+
+    html.gc-loading .elementor-49388 {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    html.gc-loaded .elementor-49388 {
+      opacity: 1;
+      transition: opacity .45s ease;
+    }
+
+    #gc-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 35%, #f5f1eb 0%, #eae5de 62%, #dfd8ce 100%);
+      color: #5e4410;
+      font-family: Georgia, "Times New Roman", serif;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .55s cubic-bezier(0.22, 1, 0.36, 1), visibility .55s ease;
+    }
+
+    #gc-preloader.is-hiding {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gc-loader-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+      padding: 36px 28px;
+      border-radius: 24px;
+      border: 1px solid rgba(139, 102, 18, 0.22);
+      background: rgba(255, 253, 249, 0.72);
+      box-shadow: 0 20px 50px rgba(68, 49, 12, 0.08);
+    }
+
+    .gc-loader-crest {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gc-loader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(139, 102, 18, 0.18);
+      border-top-color: #8B6612;
+      border-right-color: rgba(139, 102, 18, 0.65);
+      animation: gcSpin 1.25s linear infinite;
+    }
+
+    .gc-loader-ring-inner {
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1px dashed rgba(139, 102, 18, 0.35);
+      animation: gcSpinReverse 5s linear infinite;
+    }
+
+    .gc-loader-emblem {
+      width: 24px;
+      height: 24px;
+      color: #8B6612;
+      animation: gcPulse 2.2s ease-in-out infinite;
+    }
+
+    .gc-loader-kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(139, 102, 18, 0.85);
+      margin-bottom: 10px;
+    }
+
+    .gc-loader-names {
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: #8B6612;
+      margin: 0 0 6px;
+    }
+
+    .gc-loader-date {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(94, 68, 16, 0.72);
+      margin-bottom: 22px;
+    }
+
+    .gc-loader-bar {
+      width: 168px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(139, 102, 18, 0.16);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .gc-loader-bar-fill {
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, #8B6612 50%, #c8a24b 100%);
+      animation: gcProgress 1.45s ease-in-out infinite;
+    }
+
+    .gc-loader-text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(94, 68, 16, 0.68);
+    }
+
+    @keyframes gcSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes gcSpinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes gcPulse {
+      0%, 100% { transform: scale(0.94); opacity: 0.8; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes gcProgress {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gc-loader-ring,
+      .gc-loader-ring-inner,
+      .gc-loader-emblem,
+      .gc-loader-bar-fill {
+        animation: none !important;
+      }
+      .gc-loader-bar-fill {
+        width: 100%;
+        transform: none;
+      }
+    }
+  </style>
   <style>
     /* Sembunyikan semua elemen yang punya kondisi sebelum evaluasi */
     .wc-pre [data-show-if],
@@ -24,6 +206,18 @@
   <noscript>
     <style>
       /* Jika JS mati, tampilkan semua */
+      #gc-preloader {
+        display: none !important;
+      }
+      html.gc-loading,
+      html.gc-loading body {
+        overflow: auto !important;
+        height: auto !important;
+      }
+      html.gc-loading .elementor-49388 {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
       .wc-pre [data-show-if],
       .wc-pre [data-hide-if] {
         opacity: 1 !important;
@@ -2447,6 +2641,25 @@
 
 <body
   class="wp-singular post-template post-template-elementor_canvas single single-post postid-49388 single-format-standard wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-template-canvas elementor-kit-16606 elementor-page elementor-page-49388">
+  <div id="gc-preloader" role="status" aria-live="polite" aria-label="Memuat undangan">
+    <div class="gc-loader-card">
+      <div class="gc-loader-crest" aria-hidden="true">
+        <span class="gc-loader-ring"></span>
+        <span class="gc-loader-ring-inner"></span>
+        <svg class="gc-loader-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.5L14.8 9.2L21.5 12L14.8 14.8L12 21.5L9.2 14.8L2.5 12L9.2 9.2L12 2.5Z" />
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div class="gc-loader-kicker">Undangan Pernikahan</div>
+      <div class="gc-loader-names">Erga &amp; Rifqi</div>
+      <div class="gc-loader-date">24 Januari 2027</div>
+      <div class="gc-loader-bar" aria-hidden="true">
+        <div class="gc-loader-bar-fill"></div>
+      </div>
+      <div class="gc-loader-text">Menyiapkan undangan…</div>
+    </div>
+  </div>
   <div data-elementor-type="wp-post" data-elementor-id="49388" class="elementor elementor-49388"
     data-elementor-post-type="post">
     <div class="elementor-element elementor-element-0290b95 e-flex e-con-boxed e-con e-parent" data-id="0290b95"
@@ -3095,38 +3308,36 @@
                           data-id="7a6afd7a" data-element_type="widget" data-e-type="widget"
                           data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;,&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}"
                           data-widget_type="heading.default">
-                          <h2 class="elementor-heading-title elementor-size-default">Sabtu, 30 Desember 202#</h2>
+                          <h2 class="elementor-heading-title elementor-size-default">Minggu, 24 Januari 2027</h2>
                         </div>
                         <div
                           class="elementor-element elementor-element-4b24f881 e-transform elementor-invisible elementor-widget elementor-widget-heading"
                           data-id="4b24f881" data-element_type="widget" data-e-type="widget"
                           data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;,&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}"
                           data-widget_type="heading.default">
-                          <h2 class="elementor-heading-title elementor-size-default">07.30 WIB</h2>
+                          <h2 class="elementor-heading-title elementor-size-default">12.00 WIB</h2>
                         </div>
                         <div
-                          class="elementor-element elementor-element-5d59a5f6 e-transform elementor-invisible elementor-widget elementor-widget-heading"
-                          data-id="5d59a5f6" data-element_type="widget" data-e-type="widget"
+                          class="elementor-element elementor-element-2c9ac73f e-transform elementor-invisible elementor-widget elementor-widget-heading"
+                          data-id="2c9ac73f" data-element_type="widget" data-e-type="widget"
                           data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;,&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}"
                           data-widget_type="heading.default">
-                          <h2 class="elementor-heading-title elementor-size-default">The Ritz Carlton, Jakarta<br>Mega
-                            Kuningan</h2>
+                          <h2 class="elementor-heading-title elementor-size-default">White Romance Palace, Tulungagung</h2>
                         </div>
                         <div
-                          class="elementor-element elementor-element-284dbb2f e-transform elementor-widget__width-initial elementor-invisible elementor-widget elementor-widget-heading"
-                          data-id="284dbb2f" data-element_type="widget" data-e-type="widget"
+                          class="elementor-element elementor-element-7a3904e6 e-transform elementor-widget__width-initial elementor-invisible elementor-widget elementor-widget-heading"
+                          data-id="7a3904e6" data-element_type="widget" data-e-type="widget"
                           data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;,&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}"
                           data-widget_type="heading.default">
-                          <h2 class="elementor-heading-title elementor-size-default">Jalan kemerdekaan, Jalan
-                            kemerdekaan, Jalan kemerdekaan, Jalan kemerdekaan, </h2>
+                          <h2 class="elementor-heading-title elementor-size-default">Jl. Mayor Sujadi, Manggisan, Plosokandang, Kec. Kedungwaru, Kabupaten Tulungagung, Jawa Timur 66229 </h2>
                         </div>
                         <div
-                          class="elementor-element elementor-element-1f23d89d elementor-align-left elementor-invisible elementor-widget elementor-widget-button"
-                          data-id="1f23d89d" data-element_type="widget" data-e-type="widget"
+                          class="elementor-element elementor-element-480c5a8f elementor-align-left elementor-invisible elementor-widget elementor-widget-button"
+                          data-id="480c5a8f" data-element_type="widget" data-e-type="widget"
                           data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}"
                           data-widget_type="button.default">
                           <a class="elementor-button elementor-button-link elementor-size-xs"
-                            href="https://maps.app.goo.gl/EfbHV2MkKyWXhoCZA" target="_blank">
+                            href="https://maps.app.goo.gl/Zb9uKwJqLU8cCpaU6" target="_blank">
                             <span class="elementor-button-content-wrapper">
                               <span class="elementor-button-icon">
                                 <i aria-hidden="true" class="fas fa-map-marker-alt"></i> </span>
@@ -3135,7 +3346,7 @@
                           </a>
                         </div>
                       </div>
-                      <div class="elementor-element elementor-element-6c228c04 e-con-full e-flex e-con e-child"
+                      <!-- <div class="elementor-element elementor-element-6c228c04 e-con-full e-flex e-con e-child"
                         data-id="6c228c04" data-element_type="container" data-e-type="container">
                         <div
                           class="elementor-element elementor-element-ed48b2b shine-text-elegant animated-slow elementor-invisible elementor-widget elementor-widget-heading"
@@ -3188,7 +3399,7 @@
                             </span>
                           </a>
                         </div>
-                      </div>
+                      </div> -->
                     </div>
                     <div class="elementor-element elementor-element-5a5d5fda e-con-full e-flex e-con e-child"
                       data-id="5a5d5fda" data-element_type="container" data-e-type="container" id="rsvp">
@@ -6538,6 +6749,102 @@
 
         targets.forEach(function (el) { observer.observe(el); });
       })();
+  </script>
+  <script id="gc-preloader-controller">
+    (function () {
+      var finished = false;
+      var html = document.documentElement;
+
+      function waitForStylesheets(timeoutMs) {
+        var links = Array.prototype.slice.call(document.querySelectorAll('link[rel="stylesheet"]'));
+        var pending = links.filter(function (link) {
+          try {
+            return !link.sheet;
+          } catch (e) {
+            return false;
+          }
+        });
+        if (!pending.length) return Promise.resolve();
+        return new Promise(function (resolve) {
+          var remaining = pending.length;
+          var doneTimer = setTimeout(resolve, timeoutMs);
+          function onDone() {
+            remaining -= 1;
+            if (remaining <= 0) {
+              clearTimeout(doneTimer);
+              resolve();
+            }
+          }
+          pending.forEach(function (link) {
+            link.addEventListener('load', onDone, { once: true });
+            link.addEventListener('error', onDone, { once: true });
+          });
+        });
+      }
+
+      function waitForFonts(timeoutMs) {
+        if (!document.fonts || !document.fonts.ready) return Promise.resolve();
+        return Promise.race([
+          document.fonts.ready.catch(function () { }),
+          new Promise(function (resolve) { setTimeout(resolve, timeoutMs); })
+        ]);
+      }
+
+      function waitForCoverImage(timeoutMs) {
+        return new Promise(function (resolve) {
+          var timer = setTimeout(resolve, timeoutMs);
+          var img = new Image();
+          function done() {
+            clearTimeout(timer);
+            resolve();
+          }
+          img.onload = done;
+          img.onerror = done;
+          img.src = '../wp-content/uploads/2026/01/Asset-Cover-Java-13.jpg';
+        });
+      }
+
+      function finishLoading() {
+        if (finished) return;
+        finished = true;
+        if (window.__gcPreloaderFallbackTimer) {
+          clearTimeout(window.__gcPreloaderFallbackTimer);
+        }
+        var preloader = document.getElementById('gc-preloader');
+        html.classList.remove('gc-loading');
+        html.classList.add('gc-loaded');
+        try {
+          window.dispatchEvent(new Event('resize'));
+        } catch (e) { }
+        if (preloader) {
+          preloader.classList.add('is-hiding');
+          setTimeout(function () {
+            preloader.style.display = 'none';
+            preloader.setAttribute('aria-hidden', 'true');
+          }, 600);
+        }
+      }
+
+      window.__gcFinishLoading = finishLoading;
+
+      function init() {
+        Promise.all([
+          waitForStylesheets(7000),
+          waitForFonts(1500),
+          waitForCoverImage(2500)
+        ]).then(function () {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(finishLoading);
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
+      } else {
+        init();
+      }
+    })();
   </script>
 </body>
 
