@@ -52,6 +52,9 @@ DirectoryIndex java-13/index.html index.html index.php
 </IfModule>
 
 <IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
   <FilesMatch "\.(jpg|jpeg|png|webp|gif|svg|woff|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>

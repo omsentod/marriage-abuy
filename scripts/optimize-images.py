@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""Automatically convert new JPG/JPEG/PNG images in wp-content/uploads/ to WebP
-and update references in java-13/index.html.
+"""Automatically convert new JPG/JPEG/PNG images in wp-content/uploads/ to WebP,
+delete the original files, and update references in java-13/index.html
+(both standard and JSON-escaped) and Elementor CSS files.
 """
 
-import os
+import re
 from pathlib import Path
 from PIL import Image, ImageOps
 
 UPLOADS_DIR = Path("wp-content/uploads")
 INDEX_FILE = Path("java-13/index.html")
+ELEMENTOR_CSS_DIR = UPLOADS_DIR / "elementor" / "css"
 MAX_DIMENSION = 1920
 WEBP_QUALITY = 84
 EXTENSIONS = {".jpg", ".jpeg", ".png"}
 
 
-def convert_images() -> list[tuple[str, str]]:
+def convert_images() -> list[Path]:
     converted = []
     if not UPLOADS_DIR.exists():
         print(f"Directory not found: {UPLOADS_DIR}")
@@ -25,7 +27,6 @@ def convert_images() -> list[tuple[str, str]]:
             continue
 
         webp_path = path.with_suffix(".webp")
-        # Skip if .webp already exists and is newer than source
         if webp_path.exists() and webp_path.stat().st_mtime >= path.stat().st_mtime:
             continue
 
@@ -37,37 +38,75 @@ def convert_images() -> list[tuple[str, str]]:
                 img.thumbnail((MAX_DIMENSION, MAX_DIMENSION), Image.Resampling.LANCZOS)
             img.save(webp_path, "WEBP", quality=WEBP_QUALITY, method=6)
 
-        rel_old = path.as_posix()
-        rel_new = webp_path.as_posix()
         path.unlink()
-        converted.append((rel_old, rel_new))
-        print(f"Converted & removed original: {rel_old} -> {rel_new}")
+        converted.append(path)
+        print(f"Converted & removed original: {path.as_posix()} -> {webp_path.as_posix()}")
 
     return converted
 
 
-def update_index_html(converted: list[tuple[str, str]]) -> int:
-    if not INDEX_FILE.exists() or not converted:
-        return 0
+def sync_references() -> tuple[int, int]:
+    webp_stems = {
+        p.relative_to(UPLOADS_DIR).with_suffix("").as_posix()
+        for p in UPLOADS_DIR.rglob("*.webp")
+    }
+    if not webp_stems:
+        return 0, 0
 
-    html = INDEX_FILE.read_text(encoding="utf-8")
-    total_updates = 0
-    for old_ref, new_ref in converted:
-        if old_ref in html:
-            count = html.count(old_ref)
-            html = html.replace(old_ref, new_ref)
-            total_updates += count
+    html_updates = 0
+    if INDEX_FILE.exists():
+        html = INDEX_FILE.read_text(encoding="utf-8")
+        pattern = re.compile(
+            r"(wp-content(?:\\/|/)uploads(?:\\/|/))([^\"'() \n]+?)\.(jpg|jpeg|png)",
+            re.IGNORECASE,
+        )
 
-    if total_updates > 0:
-        INDEX_FILE.write_text(html, encoding="utf-8")
+        def repl_html(match: re.Match) -> str:
+            nonlocal html_updates
+            prefix, rel_raw = match.group(1), match.group(2)
+            rel_norm = rel_raw.replace("\\/", "/")
+            if rel_norm in webp_stems:
+                html_updates += 1
+                return f"{prefix}{rel_raw}.webp"
+            return match.group(0)
 
-    return total_updates
+        new_html = pattern.sub(repl_html, html)
+        if html_updates > 0:
+            INDEX_FILE.write_text(new_html, encoding="utf-8")
+
+    css_updates = 0
+    if ELEMENTOR_CSS_DIR.exists():
+        css_pattern = re.compile(
+            r"(\.\./\.\./|wp-content/uploads/)([^\"'()]+?)\.(jpg|jpeg|png)",
+            re.IGNORECASE,
+        )
+        for css_file in ELEMENTOR_CSS_DIR.glob("*.css"):
+            css_text = css_file.read_text(encoding="utf-8")
+            file_reps = 0
+
+            def repl_css(match: re.Match) -> str:
+                nonlocal file_reps
+                prefix, rel_stem = match.group(1), match.group(2)
+                if rel_stem in webp_stems:
+                    file_reps += 1
+                    return f"{prefix}{rel_stem}.webp"
+                return match.group(0)
+
+            new_css = css_pattern.sub(repl_css, css_text)
+            if file_reps > 0:
+                css_file.write_text(new_css, encoding="utf-8")
+                css_updates += file_reps
+
+    return html_updates, css_updates
 
 
 def main() -> None:
     converted = convert_images()
-    updates = update_index_html(converted)
-    print(f"Done. {len(converted)} image(s) converted, {updates} reference(s) updated in {INDEX_FILE}.")
+    html_updates, css_updates = sync_references()
+    print(
+        f"Done. {len(converted)} image(s) converted, "
+        f"{html_updates} HTML ref(s) and {css_updates} CSS ref(s) updated."
+    )
 
 
 if __name__ == "__main__":
