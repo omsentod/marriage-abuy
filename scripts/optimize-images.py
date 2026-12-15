@@ -39,8 +39,9 @@ def convert_images() -> list[tuple[str, str]]:
 
         rel_old = path.as_posix()
         rel_new = webp_path.as_posix()
+        path.unlink()
         converted.append((rel_old, rel_new))
-        print(f"Converted: {rel_old} -> {rel_new}")
+        print(f"Converted & removed original: {rel_old} -> {rel_new}")
 
     return converted
 
