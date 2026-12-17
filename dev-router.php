@@ -31,6 +31,13 @@ if ($uriPath === '/' || $uriPath === '/index.html' || $uriPath === '/java-13' ||
     return true;
 }
 
+if ($uriPath === '/save-the-date.ics' || $uriPath === '/java-13/save-the-date.ics') {
+    header('Content-Type: text/calendar; charset=utf-8');
+    header('Cache-Control: no-cache, must-revalidate');
+    readfile(__DIR__ . '/java-13/save-the-date.ics');
+    return true;
+}
+
 if ($uriPath === '/dashboard') {
     $rawQuery = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_QUERY);
     $safeQuery = str_replace(["\r", "\n"], '', $rawQuery);

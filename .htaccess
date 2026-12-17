@@ -5,6 +5,7 @@ DirectoryIndex java-13/index.html index.html index.php
   RewriteEngine On
   RewriteRule ^$ java-13/index.html [L]
   RewriteRule ^index\.html$ java-13/index.html [L]
+  RewriteRule ^save-the-date\.ics$ java-13/save-the-date.ics [L]
   RewriteRule ^dashboard/$ dashboard/index.php [L]
 </IfModule>
 
@@ -23,6 +24,10 @@ DirectoryIndex java-13/index.html index.html index.php
   RewriteRule ^(config|database|\.agents|api/lib)/ - [F,L]
 </IfModule>
 
+<IfModule mod_mime.c>
+  AddType text/calendar .ics
+</IfModule>
+
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -30,13 +35,14 @@ DirectoryIndex java-13/index.html index.html index.php
 
 # Enable Gzip compression for text-based assets
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml font/woff font/woff2
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/calendar text/javascript application/javascript application/json image/svg+xml font/woff font/woff2
 </IfModule>
 
 # Browser caching for static assets (images, fonts, CSS, JS)
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/calendar "access plus 0 seconds"
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
@@ -52,7 +58,7 @@ DirectoryIndex java-13/index.html index.html index.php
 </IfModule>
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html|htm)$">
+  <FilesMatch "\.(html|htm|ics)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
   <FilesMatch "\.(jpg|jpeg|png|webp|gif|svg|woff|woff2)$">

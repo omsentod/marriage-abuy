@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Erga & Rifqi Wedding//Save The Date//ID
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:erga-rifqi-20270124@wedding
+DTSTAMP:20261217T090000Z
+DTSTART:20270124T010000Z
+DTEND:20270124T080000Z
+SUMMARY:Pernikahan Erga & Rifqi
+LOCATION:White Romance Palace\, Jl. Mayor Sujadi\, Manggisan\, Plosokandang\, Kec. Kedungwaru\, Kabupaten Tulungagung\, Jawa Timur 66229
+DESCRIPTION:Akad Nikah: Minggu\, 24 Januari 2027 pukul 08.00 WIB\nResepsi: 12.00 WIB\nLokasi: White Romance Palace\, Tulungagung\nGoogle Maps: https://maps.app.goo.gl/Zb9uKwJqLU8cCpaU6
+URL:https://maps.app.goo.gl/Zb9uKwJqLU8cCpaU6
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
